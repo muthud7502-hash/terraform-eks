@@ -1,0 +1,113 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: order-dev
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/muthud7502-hash/gitops-repo.git
+    targetRevision: HEAD
+    path: order-service/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: order-qa
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/muthud7502-hash/gitops-repo.git
+    targetRevision: HEAD
+    path: order-service/qa
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: qa
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: order-prod
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/muthud7502-hash/gitops-repo.git
+    targetRevision: HEAD
+    path: order-service/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: prod
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: product-dev
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/muthud7502-hash/gitops-repo.git
+    targetRevision: HEAD
+    path: product-service/dev
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: product-qa
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/muthud7502-hash/gitops-repo.git
+    targetRevision: HEAD
+    path: product-service/qa
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: qa
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: product-prod
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/muthud7502-hash/gitops-repo.git
+    targetRevision: HEAD
+    path: product-service/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: prod
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
